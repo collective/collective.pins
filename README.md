@@ -39,11 +39,13 @@ Written for and tested with Plone 6.2 (Classic UI) on Python 3.13. Needs `Produc
 
 ## Install
 
-1. Add `collective.pins` to your Plone environment, for example from git:
+1. Add `collective.pins` to your Plone environment:
 
    ```
-   pip install "collective.pins @ git+https://github.com/collective/collective.pins.git@<tag-or-commit>"
+   pip install collective.pins
    ```
+
+   or add it to your project's dependencies.
 
    The package registers itself with `z3c.autoinclude`, so no ZCML include is needed. Restart the instance.
 2. In the site: **Site Setup › Add-ons**, activate **Pinned pages (collective.pins)**.
