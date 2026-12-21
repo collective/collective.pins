@@ -1,6 +1,6 @@
 # Changes
 
-## 1.2.0 (unreleased)
+## 1.2.0 (2026-12-21)
 
 - REST API for Volto and other clients: `@pins` on the site root (GET the list; POST to pin; PATCH to star, move or
   sort; DELETE `@pins/<uid>` to unpin). Needs `plone.restapi`, which every Volto site has.

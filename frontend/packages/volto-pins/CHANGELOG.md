@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.0.0 (unreleased)
+## 1.0.0 (2026-12-21)
 
 - First release: Pin / Unpin button above each page's content, a Pinned pages block, and a personal Pinned pages
   page at `/pinned-pages`, linked from the toolbar's personal menu. Stars, the person's own order (up / down),
