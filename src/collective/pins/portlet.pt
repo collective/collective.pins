@@ -1,0 +1,28 @@
+<div class="card portlet portletPinnedPages"
+     i18n:domain="collective.pins"
+     tal:define="items view/items;">
+  <div class="card-header" i18n:translate="">Pinned pages</div>
+  <div class="card-body">
+    <ul class="list-unstyled mb-0" tal:condition="items">
+      <li class="d-flex align-items-start justify-content-between gap-2 py-1"
+          tal:repeat="item items">
+        <div>
+          <a tal:attributes="href item/url" tal:content="item/title">Page</a>
+          <div class="small text-muted" tal:condition="item/section" tal:content="item/section">Section</div>
+        </div>
+        <form method="post" class="m-0" tal:attributes="action view/pin_url">
+          <input type="hidden" name="uid" tal:attributes="value item/uid" />
+          <input type="hidden" name="do" value="unpin" />
+          <input type="hidden" name="came_from" tal:attributes="value view/came_from" />
+          <input type="hidden" name="_authenticator" tal:attributes="value view/token" />
+          <button type="submit" class="btn btn-sm btn-link text-muted p-0 pinned-unpin"
+                  tal:attributes="title string:Unpin ${item/title};
+                                  aria-label string:Unpin ${item/title}">&times;</button>
+        </form>
+      </li>
+    </ul>
+    <p class="mb-0 text-muted" tal:condition="not:items" i18n:translate="">
+      Nothing pinned yet. Use <strong i18n:name="pin">Pin</strong> on any page to keep it here.
+    </p>
+  </div>
+</div>

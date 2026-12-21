@@ -1,0 +1,22 @@
+<form method="post" class="pins-button d-inline-block mb-2"
+      i18n:domain="collective.pins"
+      tal:define="icons nocall:context/@@iconresolver"
+      tal:attributes="action view/pin_url">
+  <input type="hidden" name="uid" tal:attributes="value view/uid" />
+  <input type="hidden" name="came_from" tal:attributes="value view/came_from" />
+  <input type="hidden" name="_authenticator" tal:attributes="value view/token" />
+  <button type="submit" name="do" value="unpin" class="btn btn-sm btn-outline-secondary"
+          tal:condition="view/pinned"
+          title="Remove this page from Pinned pages on your dashboard"
+          i18n:attributes="title">
+    <tal:icon replace="structure python:icons.tag('pin-angle-fill')" />
+    <span i18n:translate="">Unpin</span>
+  </button>
+  <button type="submit" name="do" value="pin" class="btn btn-sm btn-outline-secondary"
+          tal:condition="not:view/pinned"
+          title="Keep this page in Pinned pages on your dashboard"
+          i18n:attributes="title">
+    <tal:icon replace="structure python:icons.tag('pin-angle')" />
+    <span i18n:translate="">Pin</span>
+  </button>
+</form>

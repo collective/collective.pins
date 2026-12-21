@@ -1,0 +1,58 @@
+<configure
+    xmlns="http://namespaces.zope.org/zope"
+    xmlns:browser="http://namespaces.zope.org/browser"
+    xmlns:genericsetup="http://namespaces.zope.org/genericsetup"
+    xmlns:plone="http://namespaces.plone.org/plone"
+    i18n_domain="collective.pins"
+    >
+
+  <!-- Loaded by every site in the Zope; everything visible below is bound to IPinsLayer, which only a
+       site that installed the profile has; other sites in the same Zope see nothing. -->
+
+  <include package="plone.app.portlets" />
+
+  <genericsetup:registerProfile
+      name="default"
+      title="Pinned pages (collective.pins)"
+      description="Pin / Unpin on pages, and a Pinned pages box for the Dashboard."
+      directory="profiles/default"
+      provides="Products.GenericSetup.interfaces.EXTENSION"
+      />
+
+  <genericsetup:registerProfile
+      name="uninstall"
+      title="Pinned pages (collective.pins): uninstall"
+      directory="profiles/uninstall"
+      provides="Products.GenericSetup.interfaces.EXTENSION"
+      />
+
+  <browser:viewlet
+      name="collective.pins.button"
+      manager="plone.app.layout.viewlets.interfaces.IBelowContentTitle"
+      class=".browser.PinViewlet"
+      layer=".interfaces.IPinsLayer"
+      permission="zope2.View"
+      />
+
+  <browser:page
+      name="pin"
+      for="plone.base.interfaces.IPloneSiteRoot"
+      class=".browser.PinView"
+      layer=".interfaces.IPinsLayer"
+      permission="zope2.View"
+      />
+
+  <plone:portlet
+      name="collective.pins.PinnedPages"
+      interface=".interfaces.IPinnedPagesPortlet"
+      assignment=".portlet.Assignment"
+      renderer=".portlet.Renderer"
+      addview=".portlet.AddForm"
+      />
+
+  <subscriber
+      for="Products.PluggableAuthService.interfaces.events.IUserLoggedInEvent"
+      handler=".events.user_logged_in"
+      />
+
+</configure>

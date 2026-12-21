@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<object>
+  <!-- Pin / Unpin right under the page title, before the byline. -->
+  <order manager="plone.belowcontenttitle" skinname="*">
+    <viewlet name="collective.pins.button" insert-before="*" />
+  </order>
+</object>

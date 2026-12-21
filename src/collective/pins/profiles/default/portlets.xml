@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<portlets>
+  <!-- Offered only on the Dashboard ("Add portlet" there), not in the side columns. -->
+  <portlet addview="collective.pins.PinnedPages"
+           title="Pinned pages"
+           description="The pages you pinned with Pin, newest first."
+  >
+    <for interface="plone.app.portlets.interfaces.IDashboard" />
+  </portlet>
+</portlets>
