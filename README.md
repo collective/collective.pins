@@ -15,6 +15,11 @@ Personal pinned pages for Plone 6, in Classic UI and in Volto.
 
 ## Screenshots
 
+These come from a small demo site in Classic UI with the Barceloneta theme. Its pages (*Leave policy*,
+*Expense claims*, *VPN setup*, *Office opening hours*) and the user *Alice Martin* are sample content, not part of the
+add-on. On the Dashboard, the *Recent Changes* box and the "…'s dashboard" heading are Plone's own; the add-on adds
+the *Pinned pages* box.
+
 The **Pin** button under a page's title:
 
 ![A page with the Pin button under its title](https://raw.githubusercontent.com/collective/collective.pins/main/docs/screenshots/pin-button.png)
