@@ -50,9 +50,20 @@ To install, add `collective.pins` to the backend as below, then `@plone-collecti
 (its dependencies and add-ons list); see [its README](frontend/packages/volto-pins/README.md). The backend needs
 `plone.restapi`, which every Volto site has.
 
+The screenshots below come from the test site that the end-to-end test creates (`frontend/e2e/make_site.py`);
+its pages, such as *Leave policy* and *My shortcuts*, are sample content, not part of the add-on.
+
+The **Pin** button above a page's content (here it reads *Unpin*, because the page is already pinned):
+
 ![The Pin button above a page's content in Volto](https://raw.githubusercontent.com/collective/collective.pins/main/docs/screenshots/volto-pin-button.png)
 
-![A Pinned pages block on a Volto page](https://raw.githubusercontent.com/collective/collective.pins/main/docs/screenshots/volto-block.png)
+A **Pinned pages block** on a page. *My shortcuts* is just the sample page the block was added to: editors can add
+the block to any page. Its heading is *Pinned pages* unless the editor sets another one in the block's settings.
+
+![A Pinned pages block on a sample page called My shortcuts](https://raw.githubusercontent.com/collective/collective.pins/main/docs/screenshots/volto-block.png)
+
+The **Pinned pages** page at `/pinned-pages`, sorted by date pinned. This page is part of the add-on; it is the same
+on every site.
 
 ![The Pinned pages page in Volto, sorted by date pinned](https://raw.githubusercontent.com/collective/collective.pins/main/docs/screenshots/volto-pinned-sorted.png)
 
