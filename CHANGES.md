@@ -11,6 +11,7 @@
 - Tests (`pip install -e ".[test]"`, then `zope-testrunner --test-path src -s collective.pins`), and a GitHub
   Actions workflow running them on Plone 6.2.
 - License (GPL-2.0-only) and package metadata.
+- Screenshots in the README.
 
 ## 1.0.0
 

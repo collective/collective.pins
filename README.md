@@ -9,6 +9,20 @@ Personal pinned pages for Plone 6 Classic.
 - Pins are private: stored per user id in the site, not in member properties. The box lists only pages the person
   can still open, so pins to pages they lost access to are hidden, not shown.
 
+## Screenshots
+
+The **Pin** button under a page's title:
+
+![A page with the Pin button under its title](https://raw.githubusercontent.com/collective/collective.pins/main/docs/screenshots/pin-button.png)
+
+After pinning, the button turns into **Unpin**:
+
+![The same page after pinning, with a confirmation message and the Unpin button](https://raw.githubusercontent.com/collective/collective.pins/main/docs/screenshots/pinned.png)
+
+The **Pinned pages** box on the Dashboard, with each page's section and a × to unpin:
+
+![A Dashboard with the Pinned pages box next to Recent Changes](https://raw.githubusercontent.com/collective/collective.pins/main/docs/screenshots/dashboard.png)
+
 ## Compatibility
 
 Written for and tested with Plone 6.2 (Classic UI) on Python 3.13. Needs `Products.CMFPlone`, `plone.api` and
