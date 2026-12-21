@@ -58,6 +58,8 @@ class PinView(BrowserView):
         userid = api.user.get_current().getId()
         uid = self.request.form.get("uid", "")
         action = self.request.form.get("do", "")
+        if not isinstance(uid, str) or not isinstance(action, str):
+            raise BadRequest("uid and do must be single values")
         if action == "pin":
             # Only something this person can open (a catalog search is limited to what they may view).
             if not uid or not api.content.find(UID=uid):

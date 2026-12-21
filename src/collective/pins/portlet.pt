@@ -16,8 +16,8 @@
           <input type="hidden" name="came_from" tal:attributes="value view/came_from" />
           <input type="hidden" name="_authenticator" tal:attributes="value view/token" />
           <button type="submit" class="btn btn-sm btn-link text-muted p-0 pinned-unpin"
-                  tal:attributes="title string:Unpin ${item/title};
-                                  aria-label string:Unpin ${item/title}">&times;</button>
+                  tal:attributes="title item/unpin_label;
+                                  aria-label item/unpin_label">&times;</button>
         </form>
       </li>
     </ul>

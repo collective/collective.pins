@@ -24,6 +24,12 @@
       title="Pinned pages (collective.pins): uninstall"
       directory="profiles/uninstall"
       provides="Products.GenericSetup.interfaces.EXTENSION"
+      post_handler=".setuphandlers.uninstall"
+      />
+
+  <utility
+      factory=".setuphandlers.HiddenProfiles"
+      name="collective.pins-hiddenprofiles"
       />
 
   <browser:viewlet

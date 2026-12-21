@@ -19,20 +19,21 @@ Written for and tested with Plone 6.2 (Classic UI) on Python 3.13. Needs `Produc
 1. Add `collective.pins` to your Plone environment, for example from git:
 
    ```
-   pip install "collective.pins @ git+https://github.com/<owner>/collective.pins.git@<tag-or-commit>"
+   pip install "collective.pins @ git+https://github.com/collective/collective.pins.git@<tag-or-commit>"
    ```
 
    The package registers itself with `z3c.autoinclude`, so no ZCML include is needed. Restart the instance.
 2. In the site: **Site Setup › Add-ons**, activate **Pinned pages (collective.pins)**.
 
-Uninstall the same way in **Site Setup › Add-ons**, or run the `collective.pins:uninstall` profile. Stored pins are
-kept in the site's annotations until removed.
+Uninstall the same way in **Site Setup › Add-ons**. Uninstalling takes the Pinned pages box off every Dashboard;
+installing again gives everyone the box at their next sign-in. Stored pins are kept in the site's annotations, so
+they come back if the add-on is installed again.
 
 ## Several sites in one Zope
 
-The code is loaded by every Plone site in the Zope, but everything visible (button, `@@pin`, the Dashboard portlet,
-the sign-in hook) is bound to the add-on's browser layer. A site that has not activated the add-on shows nothing and
-stores nothing.
+The code is loaded by every Plone site in the Zope, but everything visible (button, `@@pin`, the Dashboard box,
+the sign-in hook) is bound to the add-on's browser layer. A site that has not activated the add-on, or has
+uninstalled it, shows nothing and stores nothing.
 
 ## Reference
 
@@ -44,13 +45,24 @@ stores nothing.
 | View | `@@pin` on the site root (POST, CSRF-protected) |
 | Portlet | `collective.pins.PinnedPages`, Dashboard only |
 | Storage | site annotations `collective.pins` (user id → page UIDs) and `collective.pins.dashboard` (who got the box) |
-| API | `collective.pins.pins`: `get_pins`, `is_pinned`, `pin`, `unpin`, `add_box_to_dashboard(userid)` |
+| API | `collective.pins.pins`: `get_pins`, `is_pinned`, `pin`, `unpin`, `add_box_to_dashboard(userid)`, `remove_box_from_dashboards()` |
 
 `add_box_to_dashboard` is useful in an upgrade step to give existing accounts the box without waiting for their next
 sign-in.
 
 The viewlet name, the `pins-button` class and `add_box_to_dashboard` are kept stable across versions, so templates
 and upgrade steps can rely on them.
+
+## Tests
+
+```
+pip install -c https://dist.plone.org/release/6.2-latest/constraints.txt -e ".[test]"
+zope-testrunner --test-path src -s collective.pins
+```
+
+## License
+
+GPL-2.0-only. See `LICENSE`.
 
 ## Changes
 

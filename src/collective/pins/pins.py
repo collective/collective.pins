@@ -1,4 +1,4 @@
-"""Each person's pinned pages, stored in the site (not in AD).
+"""Each person's pinned pages, stored in the site (not in member properties).
 
 An annotation on the site root holds an OOBTree: user id -> PersistentList of content UIDs, newest first.
 A second OOTreeSet remembers whose Dashboard already got the Pinned pages box, so someone who removes it
@@ -20,6 +20,7 @@ from zope.container.interfaces import INameChooser
 PINS_KEY = "collective.pins"
 DASHBOARD_KEY = "collective.pins.dashboard"
 DASHBOARD_COLUMN = "plone.dashboard1"
+DASHBOARD_COLUMNS = ("plone.dashboard1", "plone.dashboard2", "plone.dashboard3", "plone.dashboard4")
 
 
 def _store(portal, create=False):
@@ -95,3 +96,30 @@ def add_box_to_dashboard(userid, portal=None):
     order.remove(name)
     mapping.updateOrder([name] + order)
     return True
+
+
+def remove_box_from_dashboards(portal=None):
+    """Take the Pinned pages box off every Dashboard (any column) and forget who got it.
+
+    Used on uninstall, so no Dashboard keeps a box whose add-on is gone; installing again gives everyone the box
+    at their next sign-in. Pins themselves are kept. Returns the number of boxes removed.
+    """
+    from collective.pins.portlet import Assignment
+
+    portal = portal or api.portal.get()
+    removed = 0
+    for name in DASHBOARD_COLUMNS:
+        column = queryUtility(IPortletManager, name=name, context=portal)
+        if column is None:
+            continue
+        category = column.get(USER_CATEGORY)
+        if category is None:
+            continue
+        for mapping in category.values():
+            for key in [k for k, a in mapping.items() if isinstance(a, Assignment)]:
+                del mapping[key]
+                removed += 1
+    annotations = IAnnotations(portal)
+    if DASHBOARD_KEY in annotations:
+        del annotations[DASHBOARD_KEY]
+    return removed

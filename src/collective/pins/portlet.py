@@ -6,7 +6,9 @@ from plone.protect.authenticator import createToken
 from Products.Five.browser.pagetemplatefile import ViewPageTemplateFile
 from collective.pins import _
 from collective.pins.interfaces import IPinnedPagesPortlet
+from collective.pins.interfaces import IPinsLayer
 from collective.pins.pins import get_pins
+from zope.i18n import translate
 from zope.interface import implementer
 
 
@@ -20,7 +22,8 @@ class Renderer(base.Renderer):
 
     @property
     def available(self):
-        return not api.user.is_anonymous()
+        # Bound to the browser layer, so a box left on a Dashboard in a site without the add-on stays hidden.
+        return IPinsLayer.providedBy(self.request) and not api.user.is_anonymous()
 
     def items(self):
         """The user's pins they can still open, newest first: title, url, section."""
@@ -51,8 +54,12 @@ class Renderer(base.Renderer):
                 if titles[parent] != brain.Title:
                     section = titles[parent]
                     break
-            items.append({"uid": brain.UID, "title": brain.Title or brain.getId, "url": brain.getURL(),
-                          "section": section})
+            title = brain.Title or brain.getId
+            unpin_label = translate(
+                _("unpin_page", default="Unpin ${title}", mapping={"title": title}), context=self.request
+            )
+            items.append({"uid": brain.UID, "title": title, "url": brain.getURL(), "section": section,
+                          "unpin_label": unpin_label})
         return items
 
     def pin_url(self):
