@@ -44,9 +44,16 @@ CI runs the same steps (`.github/workflows/frontend.yml`).
 
 ## Release to npm
 
+First set the version in `packages/volto-pins/package.json` and the date in its `CHANGELOG.md`, and push that.
+Then, from a clone where the workspace has been installed (`make install` in this folder), signed in to npm
+(`npm login`) with an account that can publish under `@plone-collective`:
+
 ```
 cd packages/volto-pins
-npm publish --access public
+pnpm publish --access public
 ```
 
-after setting the version in `packages/volto-pins/package.json` and the date in its `CHANGELOG.md`.
+Use `pnpm publish`, not `npm publish`: the add-on's `package.json` uses pnpm workspace versions (`workspace:*`,
+`catalog:`), which pnpm replaces with real version numbers when it publishes and npm would publish as they are.
+If pnpm stops because the working copy isn't clean, check `git status`; if only files from the install changed,
+add `--no-git-checks`.
