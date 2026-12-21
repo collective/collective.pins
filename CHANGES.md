@@ -1,5 +1,13 @@
 # Changes
 
+## 1.2.0 (unreleased)
+
+- REST API for Volto and other clients: `@pins` on the site root (GET the list; POST to pin; PATCH to star, move or
+  sort; DELETE `@pins/<uid>` to unpin). Needs `plone.restapi`, which every Volto site has.
+- Volto add-on `@plone-collective/volto-pins` (in `frontend/`): Pin / Unpin button, Pinned pages block, and a
+  personal Pinned pages page linked from the toolbar. Released to npm separately.
+- The Classic Dashboard box and the REST API share one list-building function, so they always show the same pins.
+
 ## 1.1.0 (2026-12-21)
 
 First release on PyPI.

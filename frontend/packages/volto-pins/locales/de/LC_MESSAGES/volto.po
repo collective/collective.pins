@@ -1,0 +1,127 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: \n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language: de\n"
+"Language-Team: \n"
+"Content-Type: \n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. Default: "Each signed-in visitor sees their own pinned pages here. Visitors who are not signed in see nothing."
+#: messages
+msgid "Each signed-in visitor sees their own pinned pages here. Visitors who are not signed in see nothing."
+msgstr ""
+
+#. Default: "Heading"
+#: messages
+msgid "Heading"
+msgstr ""
+
+#. Default: "Keep this page in your Pinned pages"
+#: messages
+msgid "Keep this page in your Pinned pages"
+msgstr ""
+
+#. Default: "Log in"
+#: messages
+msgid "Log in"
+msgstr ""
+
+#. Default: "Move {title} down"
+#: messages
+msgid "Move {title} down"
+msgstr ""
+
+#. Default: "Move {title} up"
+#: messages
+msgid "Move {title} up"
+msgstr ""
+
+#. Default: "My order"
+#: messages
+msgid "My order"
+msgstr ""
+
+#. Default: "Name, A to Z"
+#: messages
+msgid "Name, A to Z"
+msgstr ""
+
+#. Default: "Name, Z to A"
+#: messages
+msgid "Name, Z to A"
+msgstr ""
+
+#. Default: "Nothing pinned yet. Use Pin on any page to keep it here."
+#: messages
+msgid "Nothing pinned yet. Use Pin on any page to keep it here."
+msgstr ""
+
+#. Default: "Order"
+#: messages
+msgid "Order"
+msgstr ""
+
+#. Default: "Pin"
+#: messages
+msgid "Pin"
+msgstr ""
+
+#. Default: "Pinned pages"
+#: messages
+msgid "Pinned pages"
+msgstr ""
+
+#. Default: "Pinned {date}"
+#: messages
+msgid "Pinned {date}"
+msgstr ""
+
+#. Default: "Pinned, newest first"
+#: messages
+msgid "Pinned, newest first"
+msgstr ""
+
+#. Default: "Pinned, oldest first"
+#: messages
+msgid "Pinned, oldest first"
+msgstr ""
+
+#. Default: "Remove this page from your Pinned pages"
+#: messages
+msgid "Remove this page from your Pinned pages"
+msgstr ""
+
+#. Default: "Sign in to see your pinned pages."
+#: messages
+msgid "Sign in to see your pinned pages."
+msgstr ""
+
+#. Default: "Star {title}"
+#: messages
+msgid "Star {title}"
+msgstr ""
+
+#. Default: "Unpin"
+#: messages
+msgid "Unpin"
+msgstr ""
+
+#. Default: "Unpin {title}"
+#: messages
+msgid "Unpin {title}"
+msgstr ""
+
+#. Default: "Unstar {title}"
+#: messages
+msgid "Unstar {title}"
+msgstr ""
+
+#. Default: "Your pinned pages could not be loaded."
+#: messages
+msgid "Your pinned pages could not be loaded."
+msgstr ""
