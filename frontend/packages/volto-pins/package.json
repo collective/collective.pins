@@ -1,0 +1,64 @@
+{
+  "name": "@plone-collective/volto-pins",
+  "version": "1.0.0",
+  "description": "Pin / Unpin on Volto pages, a Pinned pages block, and a personal Pinned pages page. Needs collective.pins on the Plone backend.",
+  "main": "src/index.ts",
+  "license": "GPL-2.0-only",
+  "keywords": [
+    "volto-addon",
+    "volto",
+    "plone",
+    "react",
+    "pins",
+    "bookmarks",
+    "dashboard"
+  ],
+  "author": "T. Kim Nguyen",
+  "homepage": "https://github.com/collective/collective.pins#use-with-volto",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/collective/collective.pins.git",
+    "directory": "frontend/packages/volto-pins"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "i18n": "rm -rf build/messages && NODE_ENV=production i18n --addon"
+  },
+  "addons": [],
+  "theme": "",
+  "dependencies": {},
+  "peerDependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "devDependencies": {
+    "@plone/registry": "workspace:*",
+    "@plone/scripts": "workspace:*",
+    "@plone/types": "workspace:*",
+    "@types/react": "^18.3.1",
+    "@types/react-dom": "^18.3.1",
+    "typescript": "^5.7.3",
+    "@testing-library/react": "^16.2.0",
+    "vitest": "catalog:",
+    "react-router-dom": "5.2.0",
+    "react-intl-redux": "2.3.0",
+    "redux-mock-store": "1.5.4",
+    "react-redux": "8.1.2",
+    "react-intl": "3.12.1",
+    "classnames": "2.5.1",
+    "semantic-ui-react": "2.1.5"
+  },
+  "bugs": {
+    "url": "https://github.com/collective/collective.pins/issues"
+  },
+  "files": [
+    "src",
+    "locales",
+    "LICENSE",
+    "README.md",
+    "CHANGELOG.md",
+    "!src/__tests__"
+  ]
+}

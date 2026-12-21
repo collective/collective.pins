@@ -1,0 +1,10 @@
+{
+    "title": "Pinned pages",
+    "frontend_addon_name": "volto-pins",
+    "description": "Pin / Unpin on Volto pages, and a Pinned pages block and page (needs collective.pins on the backend).",
+    "author": "T. Kim Nguyen",
+    "email": "tkimnguyen@users.noreply.github.com",
+    "github_organization": "collective",
+    "npm_package_name": "@plone-collective/volto-pins",
+    "__template__": "frontend_addon"
+}

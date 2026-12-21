@@ -5,6 +5,7 @@ from plone.app.testing import applyProfile
 from plone.app.testing import FunctionalTesting
 from plone.app.testing import IntegrationTesting
 from plone.app.testing import PloneSandboxLayer
+from plone.testing.zope import WSGI_SERVER_FIXTURE
 
 
 class PinsLayer(PloneSandboxLayer):
@@ -16,9 +17,11 @@ class PinsLayer(PloneSandboxLayer):
         self.loadZCML(package=collective.pins)
 
     def setUpPloneSite(self, portal):
+        applyProfile(portal, "plone.restapi:default")  # as in every Volto site
         applyProfile(portal, "collective.pins:default")
 
 
 PINS_FIXTURE = PinsLayer()
 PINS_INTEGRATION_TESTING = IntegrationTesting(bases=(PINS_FIXTURE,), name="collective.pins:Integration")
 PINS_FUNCTIONAL_TESTING = FunctionalTesting(bases=(PINS_FIXTURE,), name="collective.pins:Functional")
+PINS_RESTAPI_TESTING = FunctionalTesting(bases=(PINS_FIXTURE, WSGI_SERVER_FIXTURE), name="collective.pins:RestAPI")

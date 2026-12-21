@@ -1,0 +1,74 @@
+name: frontend
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+defaults:
+  run:
+    working-directory: frontend
+
+jobs:
+  checks:
+    name: Lint and unit tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install Volto and the add-on
+        run: |
+          corepack enable
+          make install
+      - run: pnpm lint
+      - run: pnpm stylelint
+      - run: pnpm prettier
+      - run: pnpm test
+
+  e2e:
+    name: End-to-end (Volto + Plone with collective.pins)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install the backend
+        working-directory: .
+        run: |
+          pip install -c https://dist.plone.org/release/6.2-latest/constraints.txt -e ".[test]" plone.volto
+          pip install playwright
+          playwright install --with-deps chromium
+      - name: Create the test site and start Plone
+        working-directory: .
+        run: |
+          mkwsgiinstance -d instance -u admin:admin
+          zconsole run instance/etc/zope.conf frontend/e2e/make_site.py
+          nohup runwsgi instance/etc/zope.ini > plone.log 2>&1 &
+      - name: Install Volto and the add-on
+        run: |
+          corepack enable
+          make install
+      - name: Start Volto
+        run: |
+          RAZZLE_DEV_PROXY_API_PATH=http://localhost:8080/Volto nohup pnpm start > volto.log 2>&1 &
+          for i in $(seq 1 90); do curl -sf -o /dev/null http://localhost:3000/ && exit 0; sleep 5; done
+          cat volto.log
+          exit 1
+      - name: Run the end-to-end test
+        working-directory: .
+        run: SCREENSHOTS=e2e-screenshots python frontend/e2e/test_volto.py
+      - name: Keep screenshots and logs if it failed
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e
+          path: |
+            e2e-screenshots/
+            plone.log
+            frontend/volto.log

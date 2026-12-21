@@ -1,7 +1,7 @@
 [project]
 name = "collective.pins"
-version = "1.1.0"
-description = "Pin / Unpin on Plone pages, and a Pinned pages box for each person's Dashboard (Plone 6 Classic)."
+version = "1.2.0"
+description = "Personal pinned pages for Plone 6: Pin / Unpin, a Pinned pages box, and a REST API for the Volto add-on."
 readme = "README.md"
 license = "GPL-2.0-only"
 license-files = ["LICENSE"]
@@ -24,10 +24,12 @@ dependencies = [
     "Products.CMFPlone",
     "plone.api",
     "plone.app.portlets",
+    "plone.restapi",
 ]
 
 [project.optional-dependencies]
 test = [
+    "requests",
     "plone.app.testing",
     "plone.app.contenttypes",
     "plone.app.robotframework",
@@ -56,4 +58,4 @@ packages = ["src/collective"]
 
 # The README links its screenshots from GitHub, so the sdist doesn't need them.
 [tool.hatch.build.targets.sdist]
-exclude = ["/docs", "/.github"]
+exclude = ["/docs", "/.github", "/frontend"]
