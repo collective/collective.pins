@@ -1,5 +1,15 @@
 # Changes
 
+## 1.1.0 (unreleased)
+
+- Stars: starred pins stay at the top of the Pinned pages box.
+- Order menu on the box: My order (arranged with up / down buttons), name A to Z or Z to A, or date pinned, newest
+  or oldest first. Each person's choice is remembered. Sorting by date shows when each page was pinned.
+- Pins are stored as records (page, pinning order, date pinned, star). Upgrade step 1000 → 1100 converts existing
+  pins, keeping their order; pins made before 1.1.0 have no recorded date.
+- `@@pin` takes `do=star`, `unstar`, `up`, `down` and `sort`.
+- New Dashboard screenshots.
+
 ## 1.0.1 (unreleased)
 
 - Uninstalling now takes the Pinned pages box off every Dashboard (in any column) and forgets who got it, so

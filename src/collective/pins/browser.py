@@ -8,8 +8,13 @@ from plone.protect.authenticator import createToken
 from Products.Five.browser import BrowserView
 from Products.Five.browser.pagetemplatefile import ViewPageTemplateFile
 from collective.pins import _
+from collective.pins.pins import get_pins
 from collective.pins.pins import is_pinned
+from collective.pins.pins import move
 from collective.pins.pins import pin
+from collective.pins.pins import set_sort
+from collective.pins.pins import set_starred
+from collective.pins.pins import SORT_MODES
 from collective.pins.pins import unpin
 from zExceptions import BadRequest
 from zExceptions import Unauthorized
@@ -47,7 +52,12 @@ class PinViewlet(ViewletBase):
 
 
 class PinView(BrowserView):
-    """POST uid, do=pin|unpin, came_from, _authenticator. Changes only the signed-in person's own pins."""
+    """POST do=…, uid, came_from, _authenticator. Changes only the signed-in person's own pins.
+
+    do: pin, unpin, star, unstar, up, down (with uid), or sort (with sort=one of SORT_MODES).
+    """
+
+    ACTIONS = ("pin", "unpin", "star", "unstar", "up", "down", "sort")
 
     def __call__(self):
         if self.request.get("REQUEST_METHOD") != "POST":
@@ -56,10 +66,15 @@ class PinView(BrowserView):
         if api.user.is_anonymous():
             raise Unauthorized("Sign in to pin pages")
         userid = api.user.get_current().getId()
-        uid = self.request.form.get("uid", "")
-        action = self.request.form.get("do", "")
-        if not isinstance(uid, str) or not isinstance(action, str):
-            raise BadRequest("uid and do must be single values")
+        form = self.request.form
+        uid = form.get("uid", "")
+        action = form.get("do", "")
+        mode = form.get("sort", "")
+        if not all(isinstance(value, str) for value in (uid, action, mode)):
+            raise BadRequest("uid, do and sort must be single values")
+        if action not in self.ACTIONS:
+            raise BadRequest("do must be one of " + ", ".join(self.ACTIONS))
+        message = None
         if action == "pin":
             # Only something this person can open (a catalog search is limited to what they may view).
             if not uid or not api.content.find(UID=uid):
@@ -69,10 +84,18 @@ class PinView(BrowserView):
         elif action == "unpin":
             unpin(userid, uid)
             message = _("Unpinned.")
+        elif action in ("star", "unstar"):
+            set_starred(userid, uid, action == "star")
+        elif action in ("up", "down"):
+            visible = {b.UID for b in api.content.find(UID=get_pins(userid))} if get_pins(userid) else set()
+            move(userid, uid, action, visible=visible)
         else:
-            raise BadRequest("do must be pin or unpin")
-        api.portal.show_message(message, request=self.request)
-        came_from = self.request.form.get("came_from", "")
+            if mode not in SORT_MODES:
+                raise BadRequest("sort must be one of " + ", ".join(SORT_MODES))
+            set_sort(userid, mode)
+        if message is not None:
+            api.portal.show_message(message, request=self.request)
+        came_from = form.get("came_from", "")
         portal_url = api.portal.get_tool("portal_url")
         if not came_from or not portal_url.isURLInPortal(came_from):
             came_from = api.portal.get().absolute_url() + "/dashboard"

@@ -1,21 +1,50 @@
 <div class="card portlet portletPinnedPages"
      i18n:domain="collective.pins"
-     tal:define="items view/items;">
+     tal:define="items view/items;
+                 icons nocall:context/@@iconresolver;
+                 pin_url view/pin_url;
+                 came_from view/came_from;
+                 token view/token;">
   <div class="card-header" i18n:translate="">Pinned pages</div>
   <div class="card-body">
     <ul class="list-unstyled mb-0" tal:condition="items">
-      <li class="d-flex align-items-start justify-content-between gap-2 py-1"
-          tal:repeat="item items">
-        <div>
-          <a tal:attributes="href item/url" tal:content="item/title">Page</a>
-          <div class="small text-muted" tal:condition="item/section" tal:content="item/section">Section</div>
-        </div>
-        <form method="post" class="m-0" tal:attributes="action view/pin_url">
+      <li class="py-1 pinned-item"
+          tal:repeat="item items"
+          tal:attributes="class python:'py-1 pinned-item' + (' pinned-starred' if item['starred'] else '')">
+        <form method="post" class="m-0 d-flex align-items-start gap-2" tal:attributes="action pin_url">
           <input type="hidden" name="uid" tal:attributes="value item/uid" />
-          <input type="hidden" name="do" value="unpin" />
-          <input type="hidden" name="came_from" tal:attributes="value view/came_from" />
-          <input type="hidden" name="_authenticator" tal:attributes="value view/token" />
-          <button type="submit" class="btn btn-sm btn-link text-muted p-0 pinned-unpin"
+          <input type="hidden" name="came_from" tal:attributes="value came_from" />
+          <input type="hidden" name="_authenticator" tal:attributes="value token" />
+          <button type="submit" name="do" class="btn btn-sm btn-link p-0 pinned-star"
+                  tal:attributes="class python:'btn btn-sm btn-link p-0 pinned-star ' + ('text-warning' if item['starred'] else 'text-muted');
+                                  value python:'unstar' if item['starred'] else 'star';
+                                  title item/star_label;
+                                  aria-label item/star_label;
+                                  aria-pressed python:'true' if item['starred'] else 'false'">
+            <tal:icon replace="structure python:icons.tag('star-fill' if item['starred'] else 'star')" />
+          </button>
+          <div class="flex-grow-1">
+            <a tal:attributes="href item/url" tal:content="item/title">Page</a>
+            <div class="small text-muted" tal:condition="item/section" tal:content="item/section">Section</div>
+            <div class="small text-muted" tal:condition="item/pinned" tal:content="item/pinned">Pinned</div>
+          </div>
+          <tal:manual condition="item/manual">
+            <button type="submit" name="do" value="up" class="btn btn-sm btn-link text-muted p-0 pinned-up"
+                    tal:attributes="class python:'btn btn-sm btn-link text-muted p-0 pinned-up' + ('' if item['can_up'] else ' invisible');
+                                    title item/up_label;
+                                    aria-label item/up_label;
+                                    disabled python:None if item['can_up'] else 'disabled'">
+              <tal:icon replace="structure python:icons.tag('chevron-up')" />
+            </button>
+            <button type="submit" name="do" value="down" class="btn btn-sm btn-link text-muted p-0 pinned-down"
+                    tal:attributes="class python:'btn btn-sm btn-link text-muted p-0 pinned-down' + ('' if item['can_down'] else ' invisible');
+                                    title item/down_label;
+                                    aria-label item/down_label;
+                                    disabled python:None if item['can_down'] else 'disabled'">
+              <tal:icon replace="structure python:icons.tag('chevron-down')" />
+            </button>
+          </tal:manual>
+          <button type="submit" name="do" value="unpin" class="btn btn-sm btn-link text-muted p-0 pinned-unpin"
                   tal:attributes="title item/unpin_label;
                                   aria-label item/unpin_label">&times;</button>
         </form>
@@ -24,5 +53,20 @@
     <p class="mb-0 text-muted" tal:condition="not:items" i18n:translate="">
       Nothing pinned yet. Use <strong i18n:name="pin">Pin</strong> on any page to keep it here.
     </p>
+  </div>
+  <div class="card-footer" tal:condition="python:len(items) > 1">
+    <form method="post" class="m-0 d-flex align-items-center gap-2 pinned-sort" tal:attributes="action pin_url">
+      <input type="hidden" name="do" value="sort" />
+      <input type="hidden" name="came_from" tal:attributes="value came_from" />
+      <input type="hidden" name="_authenticator" tal:attributes="value token" />
+      <label class="small text-muted text-nowrap" for="pinned-sort-select" i18n:translate="">Order</label>
+      <select name="sort" id="pinned-sort-select" class="form-select form-select-sm">
+        <option tal:repeat="option view/sort_options"
+                tal:attributes="value option/value;
+                                selected python:'selected' if option['selected'] else None"
+                tal:content="option/label">My order</option>
+      </select>
+      <button type="submit" class="btn btn-sm btn-outline-secondary" i18n:translate="">Apply</button>
+    </form>
   </div>
 </div>
